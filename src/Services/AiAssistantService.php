@@ -218,7 +218,6 @@ final class AiAssistantService
         ]);
         $res = curl_exec($ch);
         $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         if ($code !== 200 || !is_string($res)) {
             return null;

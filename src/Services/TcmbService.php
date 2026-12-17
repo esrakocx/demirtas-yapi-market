@@ -91,7 +91,6 @@ final class TcmbService
         ]);
         $xmlContent = curl_exec($ch);
         $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         if (!is_string($xmlContent) || $httpCode !== 200 || trim($xmlContent) === '') {
             return null;

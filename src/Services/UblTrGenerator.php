@@ -56,8 +56,8 @@ final class UblTrGenerator
 
         // Supplier (Demirtaş Yapı Market)
         $company = $this->config['company'];
-        $supWrapper = $doc->createElementNS(self::NS_CAC, 'cac:AccountingSupplierParty');
-        $supParty = $doc->createElementNS(self::NS_CAC, 'cac:Party');
+        $supWrapper = $doc->createElement('cac:AccountingSupplierParty');
+        $supParty = $doc->createElement('cac:Party');
         $this->addPartyId($doc, $supParty, $company['vkn'], 'VKN');
         $this->addPartyName($doc, $supParty, $company['title']);
         $this->addAddress($doc, $supParty, $company['address'], $company['city'], $company['country']);
@@ -72,8 +72,8 @@ final class UblTrGenerator
             $custVkn = '11111111111';
             $scheme = 'TCKN';
         }
-        $custWrapper = $doc->createElementNS(self::NS_CAC, 'cac:AccountingCustomerParty');
-        $custParty = $doc->createElementNS(self::NS_CAC, 'cac:Party');
+        $custWrapper = $doc->createElement('cac:AccountingCustomerParty');
+        $custParty = $doc->createElement('cac:Party');
         $this->addPartyId($doc, $custParty, $custVkn, $scheme);
         $this->addPartyName($doc, $custParty, (string)$cari['unvan']);
         $this->addAddress($doc, $custParty, (string)($cari['ilce'] ?? 'Merkez'), (string)($cari['il'] ?? 'Sivas'), 'Türkiye');
@@ -101,15 +101,15 @@ final class UblTrGenerator
             $vatGroups[$rateKey]['vat'] = round($vatGroups[$rateKey]['vat'] + (float)$l['kdv_tutari'], 2);
         }
 
-        $taxTotal = $doc->createElementNS(self::NS_CAC, 'cac:TaxTotal');
+        $taxTotal = $doc->createElement('cac:TaxTotal');
         $this->addAmount($doc, $taxTotal, 'TaxAmount', (float)$fatura['kdv_toplam'], $currency);
         foreach ($vatGroups as $vg) {
-            $sub = $doc->createElementNS(self::NS_CAC, 'cac:TaxSubtotal');
+            $sub = $doc->createElement('cac:TaxSubtotal');
             $this->addAmount($doc, $sub, 'TaxableAmount', $vg['base'], $currency);
             $this->addAmount($doc, $sub, 'TaxAmount', $vg['vat'], $currency);
             $this->addCbc($doc, $sub, 'Percent', number_format($vg['rate'], 2, '.', ''));
-            $cat = $doc->createElementNS(self::NS_CAC, 'cac:TaxCategory');
-            $sch = $doc->createElementNS(self::NS_CAC, 'cac:TaxScheme');
+            $cat = $doc->createElement('cac:TaxCategory');
+            $sch = $doc->createElement('cac:TaxScheme');
             $this->addCbc($doc, $sch, 'Name', 'KDV');
             $this->addCbc($doc, $sch, 'TaxTypeCode', '0015');
             $cat->appendChild($sch);
@@ -119,7 +119,7 @@ final class UblTrGenerator
         $root->appendChild($taxTotal);
 
         // LegalMonetaryTotal
-        $lmt = $doc->createElementNS(self::NS_CAC, 'cac:LegalMonetaryTotal');
+        $lmt = $doc->createElement('cac:LegalMonetaryTotal');
         $this->addAmount($doc, $lmt, 'LineExtensionAmount', (float)$fatura['ara_toplam'], $currency);
         $this->addAmount($doc, $lmt, 'TaxExclusiveAmount', (float)$fatura['kdv_matrahi'], $currency);
         $this->addAmount($doc, $lmt, 'TaxInclusiveAmount', (float)$fatura['genel_toplam'], $currency);
@@ -129,10 +129,10 @@ final class UblTrGenerator
 
         // InvoiceLines
         foreach ($lines as $idx => $l) {
-            $invLine = $doc->createElementNS(self::NS_CAC, 'cac:InvoiceLine');
+            $invLine = $doc->createElement('cac:InvoiceLine');
             $this->addCbc($doc, $invLine, 'ID', (string)($idx + 1));
 
-            $qtyEl = $doc->createElementNS(self::NS_CBC, 'cbc:InvoicedQuantity', number_format((float)$l['baz_miktar'], 4, '.', ''));
+            $qtyEl = $doc->createElement('cbc:InvoicedQuantity', number_format((float)$l['baz_miktar'], 4, '.', ''));
             $qtyEl->setAttribute('unitCode', $this->mapUnitCode((string)$l['birim']));
             $invLine->appendChild($qtyEl);
 
@@ -144,21 +144,21 @@ final class UblTrGenerator
                 2
             );
             if ($lineTotalDisc > 0) {
-                $ac = $doc->createElementNS(self::NS_CAC, 'cac:AllowanceCharge');
+                $ac = $doc->createElement('cac:AllowanceCharge');
                 $this->addCbc($doc, $ac, 'ChargeIndicator', 'false');
                 $this->addCbc($doc, $ac, 'AllowanceChargeReason', 'İskonto');
                 $this->addAmount($doc, $ac, 'Amount', $lineTotalDisc, $currency);
                 $invLine->appendChild($ac);
             }
 
-            $lTax = $doc->createElementNS(self::NS_CAC, 'cac:TaxTotal');
+            $lTax = $doc->createElement('cac:TaxTotal');
             $this->addAmount($doc, $lTax, 'TaxAmount', (float)$l['kdv_tutari'], $currency);
-            $lSub = $doc->createElementNS(self::NS_CAC, 'cac:TaxSubtotal');
+            $lSub = $doc->createElement('cac:TaxSubtotal');
             $this->addAmount($doc, $lSub, 'TaxableAmount', (float)$l['matrah'], $currency);
             $this->addAmount($doc, $lSub, 'TaxAmount', (float)$l['kdv_tutari'], $currency);
             $this->addCbc($doc, $lSub, 'Percent', number_format((float)$l['kdv_orani'], 2, '.', ''));
-            $lCat = $doc->createElementNS(self::NS_CAC, 'cac:TaxCategory');
-            $lSch = $doc->createElementNS(self::NS_CAC, 'cac:TaxScheme');
+            $lCat = $doc->createElement('cac:TaxCategory');
+            $lSch = $doc->createElement('cac:TaxScheme');
             $this->addCbc($doc, $lSch, 'Name', 'KDV');
             $this->addCbc($doc, $lSch, 'TaxTypeCode', '0015');
             $lCat->appendChild($lSch);
@@ -166,14 +166,14 @@ final class UblTrGenerator
             $lTax->appendChild($lSub);
             $invLine->appendChild($lTax);
 
-            $item = $doc->createElementNS(self::NS_CAC, 'cac:Item');
+            $item = $doc->createElement('cac:Item');
             $this->addCbc($doc, $item, 'Name', (string)$l['urun_adi']);
-            $sellersId = $doc->createElementNS(self::NS_CAC, 'cac:SellersItemIdentification');
+            $sellersId = $doc->createElement('cac:SellersItemIdentification');
             $this->addCbc($doc, $sellersId, 'ID', (string)$l['stok_kodu']);
             $item->appendChild($sellersId);
             $invLine->appendChild($item);
 
-            $price = $doc->createElementNS(self::NS_CAC, 'cac:Price');
+            $price = $doc->createElement('cac:Price');
             $this->addAmount($doc, $price, 'PriceAmount', (float)$l['birim_fiyat'], $currency);
             $invLine->appendChild($price);
 
@@ -185,22 +185,22 @@ final class UblTrGenerator
 
     private function addCbc(DOMDocument $doc, \DOMElement $parent, string $name, string $value): void
     {
-        $el = $doc->createElementNS(self::NS_CBC, 'cbc:' . $name);
+        $el = $doc->createElement('cbc:' . $name);
         $el->appendChild($doc->createTextNode($value));
         $parent->appendChild($el);
     }
 
     private function addAmount(DOMDocument $doc, \DOMElement $parent, string $name, float $amount, string $currency): void
     {
-        $el = $doc->createElementNS(self::NS_CBC, 'cbc:' . $name, number_format($amount, 2, '.', ''));
+        $el = $doc->createElement('cbc:' . $name, number_format($amount, 2, '.', ''));
         $el->setAttribute('currencyID', $currency);
         $parent->appendChild($el);
     }
 
     private function addPartyId(DOMDocument $doc, \DOMElement $party, string $id, string $scheme): void
     {
-        $pid = $doc->createElementNS(self::NS_CAC, 'cac:PartyIdentification');
-        $el = $doc->createElementNS(self::NS_CBC, 'cbc:ID', $id);
+        $pid = $doc->createElement('cac:PartyIdentification');
+        $el = $doc->createElement('cbc:ID', $id);
         $el->setAttribute('schemeID', $scheme);
         $pid->appendChild($el);
         $party->appendChild($pid);
@@ -208,17 +208,17 @@ final class UblTrGenerator
 
     private function addPartyName(DOMDocument $doc, \DOMElement $party, string $name): void
     {
-        $pn = $doc->createElementNS(self::NS_CAC, 'cac:PartyName');
+        $pn = $doc->createElement('cac:PartyName');
         $this->addCbc($doc, $pn, 'Name', $name);
         $party->appendChild($pn);
     }
 
     private function addAddress(DOMDocument $doc, \DOMElement $party, string $street, string $city, string $country): void
     {
-        $addr = $doc->createElementNS(self::NS_CAC, 'cac:PostalAddress');
+        $addr = $doc->createElement('cac:PostalAddress');
         $this->addCbc($doc, $addr, 'StreetName', $street);
         $this->addCbc($doc, $addr, 'CityName', $city);
-        $c = $doc->createElementNS(self::NS_CAC, 'cac:Country');
+        $c = $doc->createElement('cac:Country');
         $this->addCbc($doc, $c, 'Name', $country);
         $addr->appendChild($c);
         $party->appendChild($addr);
@@ -226,8 +226,8 @@ final class UblTrGenerator
 
     private function addTaxScheme(DOMDocument $doc, \DOMElement $party, string $taxOffice): void
     {
-        $pts = $doc->createElementNS(self::NS_CAC, 'cac:PartyTaxScheme');
-        $ts = $doc->createElementNS(self::NS_CAC, 'cac:TaxScheme');
+        $pts = $doc->createElement('cac:PartyTaxScheme');
+        $ts = $doc->createElement('cac:TaxScheme');
         $this->addCbc($doc, $ts, 'Name', $taxOffice);
         $pts->appendChild($ts);
         $party->appendChild($pts);
