@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Demirtaş Saha Satış",
+    "slug": "demirtas-saha-satis",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.demirtasyapi.sahasatis",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0f213d"
+      }
+    },
+    "plugins": []
+  }
+}
