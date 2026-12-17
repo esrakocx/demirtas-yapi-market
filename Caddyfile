@@ -1,0 +1,4 @@
+# Canlı VPS domaininizi (örn. erp.demirtasyapi.com) aşağıya yazın; Caddy otomatik Let's Encrypt HTTPS sertifikası alır.
+:80 {
+    reverse_proxy web:80
+}
