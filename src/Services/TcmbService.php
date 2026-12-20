@@ -20,7 +20,10 @@ final class TcmbService
                 "SELECT * FROM exchange_rates WHERE currency = 'EUR' AND rate_date = :d",
                 [':d' => $today]
             );
-            if ($cached) {
+            // A fresh installation is seeded with a safe placeholder so that
+            // offline operation remains possible. Do not let that placeholder
+            // prevent the first real TCMB request when internet is available.
+            if ($cached && !in_array((string)($cached['source'] ?? ''), ['SEED_FALLBACK', 'FALLBACK'], true)) {
                 return $cached;
             }
         }
