@@ -2,6 +2,8 @@
 *.log
 storage/database.sqlite
 storage/*.sqlite
+storage/*.sqlite-shm
+storage/*.sqlite-wal
 storage/uploads/*
 storage/exports/*
 !storage/.gitkeep

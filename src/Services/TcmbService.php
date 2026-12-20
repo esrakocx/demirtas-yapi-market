@@ -84,8 +84,10 @@ final class TcmbService
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 4,
-            CURLOPT_CONNECTTIMEOUT => 3,
+            // TCMB endpoint occasionally takes a few seconds during business-hour load.
+            // Keep bounded timeouts while avoiding an unnecessary fallback rate.
+            CURLOPT_TIMEOUT => 12,
+            CURLOPT_CONNECTTIMEOUT => 8,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_USERAGENT => 'DemirtasYapiERP/1.0',
         ]);
