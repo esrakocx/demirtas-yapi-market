@@ -10,6 +10,21 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
+# Route application URLs through the front controller. Static files and
+# directories continue to be served directly by Apache.
+RUN printf '%s\n' \
+    '<Directory /var/www/html/public>' \
+    '    Options FollowSymLinks' \
+    '    AllowOverride None' \
+    '    Require all granted' \
+    '    RewriteEngine On' \
+    '    RewriteCond %{REQUEST_FILENAME} !-f' \
+    '    RewriteCond %{REQUEST_FILENAME} !-d' \
+    '    RewriteRule ^ /index.php [L]' \
+    '</Directory>' \
+    > /etc/apache2/conf-available/demirtas-routing.conf \
+    && a2enconf demirtas-routing
+
 WORKDIR /var/www/html
 COPY . /var/www/html
 RUN mkdir -p storage/uploads storage/exports && chown -R www-data:www-data storage

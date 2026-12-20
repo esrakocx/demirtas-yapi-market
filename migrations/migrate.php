@@ -69,4 +69,9 @@ if (!$rateExists) {
     );
 }
 
-echo "Migration and seed completed successfully.\n";
+// The migration file is also included during the first web request on a new
+// SQLite volume. Never write to the response in that case: output prevents
+// session cookies and redirects from being sent.
+if (PHP_SAPI === 'cli') {
+    echo "Migration and seed completed successfully.\n";
+}
