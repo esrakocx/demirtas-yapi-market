@@ -1,0 +1,18 @@
+# flyctl launch added from .gitignore
+**/.DS_Store
+**/*.log
+**/storage/database.sqlite
+**/storage/*.sqlite
+**/storage/*.sqlite-shm
+**/storage/*.sqlite-wal
+**/storage/uploads/*
+**/storage/exports/*
+!**/storage/.gitkeep
+!**/storage/uploads/.gitkeep
+!**/storage/exports/.gitkeep
+**/.env
+**/mobile/node_modules
+**/mobile/.expo
+**/mobile/dist
+fly.toml
+.git

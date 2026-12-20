@@ -1,25 +1,32 @@
-# Fly.io deployment configuration.
-# Before first deploy: fly volumes create demirtas_data --region fra --size 1
-app = "demirtas-yapi-market"
-primary_region = "fra"
+# fly.toml app configuration file generated for demirtas-yapi-market-esrakocx on 2026-12-20T22:49:50+03:00
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'demirtas-yapi-market-esrakocx'
+primary_region = 'fra'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  APP_ENV = "production"
-  APP_DEBUG = "0"
-  DB_DRIVER = "sqlite"
-  DB_SQLITE_PATH = "/var/www/html/storage/database.sqlite"
+  APP_DEBUG = '0'
+  APP_ENV = 'production'
+  DB_DRIVER = 'sqlite'
+  DB_SQLITE_PATH = '/var/www/html/storage/database.sqlite'
+
+[[mounts]]
+  source = 'demirtas_data'
+  destination = '/var/www/html/storage'
 
 [http_service]
   internal_port = 80
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
-  processes = ["app"]
+  processes = ['app']
 
-[[mounts]]
-  source = "demirtas_data"
-  destination = "/var/www/html/storage"
+[[vm]]
+  memory = '1gb'
+  cpus = 1

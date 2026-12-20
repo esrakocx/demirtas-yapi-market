@@ -15,3 +15,7 @@ COPY . /var/www/html
 RUN mkdir -p storage/uploads storage/exports && chown -R www-data:www-data storage
 
 EXPOSE 80
+
+# Fly.io mounts the persistent volume at runtime as root. Ensure Apache's
+# www-data user can create and update the SQLite database on every startup.
+CMD ["sh", "-c", "mkdir -p /var/www/html/storage/uploads /var/www/html/storage/exports && chown -R www-data:www-data /var/www/html/storage && exec apache2-foreground"]
