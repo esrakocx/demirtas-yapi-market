@@ -1,0 +1,25 @@
+# Fly.io deployment configuration.
+# Before first deploy: fly volumes create demirtas_data --region fra --size 1
+app = "demirtas-yapi-market"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  APP_ENV = "production"
+  APP_DEBUG = "0"
+  DB_DRIVER = "sqlite"
+  DB_SQLITE_PATH = "/var/www/html/storage/database.sqlite"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[mounts]]
+  source = "demirtas_data"
+  destination = "/var/www/html/storage"

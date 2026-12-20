@@ -28,6 +28,20 @@ docker compose up -d --build
 - Web Uygulaması: `http://localhost:8080` (veya `Caddyfile` üzerinden HTTPS domain)
 - MySQL şeması `migrations/001_schema_mysql.sql` üzerinden otomatik kurulur.
 
+### Seçenek C: Fly.io (Canlı HTTPS + Kalıcı SQLite)
+
+Fly.io hesabında kart doğrulaması gerekir, ancak küçük bir değerlendirme uygulaması aylık ücretsiz kullanım kredisiyle çalışabilir. Uygulama için SQLite kalıcı diske bağlanır; ücretsiz Render/Koyeb servisleri yeniden başlatıldığında yerel SQLite dosyasını kaybedeceği için bu proje için uygun değildir.
+
+```bash
+# Fly CLI ile giriş yaptıktan sonra, proje kökünde:
+fly launch --no-deploy --copy-config
+fly volumes create demirtas_data --region fra --size 1
+fly secrets set APP_SECRET="guclu-ve-rastgele-bir-anahtar"
+fly deploy
+```
+
+İlk açılışta uygulama SQLite şemasını ve deneme kullanıcılarını otomatik oluşturur. Ardından `/import` sayfasından Excel dosyasını aktarın. Fly, `https://demirtas-yapi-market.fly.dev` benzeri HTTPS adresini otomatik sağlar.
+
 ### Deneme Kullanıcıları (Her Rol İçin)
 | Rol | Kullanıcı Adı | Parola | Yetki Özeti |
 |---|---|---|---|
