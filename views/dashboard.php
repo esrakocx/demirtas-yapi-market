@@ -2,25 +2,33 @@
 use App\Core\Security;
 $csrf = Security::csrfToken();
 ?>
-<div class="topbar">
-  <h2>Patron Özeti & Nakit Akışı</h2>
-  <span class="badge badge-blue">TCMB EUR Satış: <?= number_format((float)$eur['forex_selling'], 4, ',', '.') ?> TL (<?= e($eur['source']) ?>)</span>
+<div class="dashboard-hero">
+  <div>
+    <div class="eyebrow">YÖNETİM ÖZETİ</div>
+    <h2>Patron Özeti & Nakit Akışı</h2>
+    <p>Bugünkü satış, tahsilat, risk ve nakit görünümünü tek yerden takip edin.</p>
+  </div>
+  <div class="rate-card">
+    <span>TCMB EUR satış kuru</span>
+    <strong><?= number_format((float)$eur['forex_selling'], 4, ',', '.') ?> <small>TL</small></strong>
+    <em><?= e($eur['source']) ?></em>
+  </div>
 </div>
 
 <div class="grid grid-4">
-  <div class="card">
+  <div class="card metric-card metric-blue">
     <div class="kpi-label">Bugünkü Satış (<?= e($dash['today']) ?>)</div>
     <div class="kpi-val"><?= format_money((float)$dash['daily_sales']) ?></div>
   </div>
-  <div class="card">
+  <div class="card metric-card metric-green">
     <div class="kpi-label">Bugünkü Tahsilat</div>
     <div class="kpi-val success"><?= format_money((float)$dash['daily_collections']) ?></div>
   </div>
-  <div class="card">
+  <div class="card metric-card metric-red">
     <div class="kpi-label">Vadesi Geçen Alacaklar</div>
     <div class="kpi-val danger"><?= format_money((float)$dash['overdue_total']) ?></div>
   </div>
-  <div class="card">
+  <div class="card metric-card metric-amber">
     <div class="kpi-label">30 Gün Beklenen Nakit Girişi</div>
     <div class="kpi-val warn"><?= format_money((float)$dash['cash_flow_30']['total_expected_inflow']) ?></div>
   </div>
