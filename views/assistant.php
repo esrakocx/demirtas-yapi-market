@@ -39,7 +39,7 @@ $csrf = Security::csrfToken();
 <div class="card">
   <h3 style="margin-top:0;"><?= e($result['summary']) ?></h3>
   <details style="margin-bottom:12px;">
-    <summary style="cursor:pointer;font-size:12px;color:#64748b;">Çalıştırılan Salt-Okunur SQL (<?= $result['used_llm'] ? 'LLM API' : 'Dahili Türkçe NL Motoru' ?>)</summary>
+    <summary style="cursor:pointer;font-size:12px;color:#64748b;">Nasıl hesaplandı? Teknik detay (<?= $result['used_llm'] ? 'LLM API' : 'Dahili Türkçe sorgu motoru' ?>)</summary>
     <pre style="background:#0f213d;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:12px;"><?= e($result['sql']) ?></pre>
   </details>
   <?php if (!empty($result['rows'])): ?>

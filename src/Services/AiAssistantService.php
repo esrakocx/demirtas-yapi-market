@@ -231,6 +231,18 @@ final class AiAssistantService
     private function buildTurkishSummary(string $title, array $rows): string
     {
         if (empty($rows)) {
+            if ($title === 'Kritik Stok Seviyesindeki Ürünler') {
+                $productCount = (int)$this->db->fetchValue('SELECT COUNT(*) FROM urunler WHERE aktif = 1');
+                $movementCount = (int)$this->db->fetchValue('SELECT COUNT(*) FROM stok_hareketleri');
+
+                if ($productCount === 0) {
+                    return 'Kritik stok analizi için henüz ürün verisi yok. Veri Aktarımı bölümünden Excel dosyasını yükleyin.';
+                }
+                if ($movementCount === 0) {
+                    return 'Ürünler kayıtlı; ancak stok hareketi olmadığı için kritik stok analizi henüz oluşturulamıyor.';
+                }
+                return 'Şu an kritik stok seviyesine inen ürün bulunmuyor.';
+            }
             return "{$title}: Eşleşen kayıt bulunamadı.";
         }
         return sprintf('%s: Toplam %d kayıt listelendi.', $title, count($rows));
