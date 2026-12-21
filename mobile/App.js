@@ -32,7 +32,7 @@ import { calculateOrderTotals } from './src/utils/calc';
 const fmt = (n) => `${Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL`;
 
 export default function App() {
-  const [apiUrl, setApiUrl] = useState('http://10.0.2.2:8080');
+  const [apiUrl, setApiUrl] = useState('https://demirtas-yapi-market-esrakocx.fly.dev');
   const [auth, setAuth] = useState(null);
   const [username, setUsername] = useState('satisci');
   const [password, setPassword] = useState('Satis123!');

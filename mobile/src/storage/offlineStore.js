@@ -24,7 +24,7 @@ export async function saveApiUrl(url) {
   await AsyncStorage.setItem(KEYS.API_URL, url);
 }
 
-export async function loadApiUrl(fallback = 'http://10.0.2.2:8080') {
+export async function loadApiUrl(fallback = 'https://demirtas-yapi-market-esrakocx.fly.dev') {
   const val = await AsyncStorage.getItem(KEYS.API_URL);
   return val || fallback;
 }
