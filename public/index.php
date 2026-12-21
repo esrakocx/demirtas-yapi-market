@@ -51,6 +51,8 @@ if (php_sapi_name() === 'cli-server' && str_starts_with($uriPath, '/assets/')) {
     if (is_file($file)) {
         if (str_ends_with($file, '.css')) {
             header('Content-Type: text/css; charset=utf-8');
+        } elseif (str_ends_with($file, '.js')) {
+            header('Content-Type: application/javascript; charset=utf-8');
         }
         readfile($file);
         exit;
