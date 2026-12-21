@@ -82,6 +82,11 @@ $role = $currentUser['role'];
 <?php endif; ?>
 
 <div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <h3 style="margin:0;">Ürün Stok Listesi</h3>
+    <span class="badge badge-blue">Toplam: <?= count($products) ?> ürün</span>
+  </div>
+  <div class="table-scroll">
   <table>
     <thead>
       <tr><th>Stok Kodu</th><th>Ürün Adı</th><th>Birim (Çevrim)</th><th class="num">Satış (KDV Hariç)</th><th class="num">KDV</th><th class="num">Merkez</th><th class="num">OSB</th><th class="num">Toplam</th><th class="num">Kritik</th></tr>
@@ -104,6 +109,7 @@ $role = $currentUser['role'];
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 </div>
 
 <div class="card">

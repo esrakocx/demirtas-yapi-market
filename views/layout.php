@@ -10,7 +10,7 @@ $csrf = Security::csrfToken();
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Demirtaş Yapı Market — Ön Muhasebe & Saha Satış</title>
-  <link rel="stylesheet" href="/assets/app.css?v=20261221-ux2">
+  <link rel="stylesheet" href="/assets/app.css?v=20261221-ux3">
 </head>
 <body>
 <?php if (!empty($currentUser)): ?>

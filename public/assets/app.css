@@ -118,6 +118,26 @@ th:first-child { border-radius: 8px 0 0 8px; }
 th:last-child { border-radius: 0 8px 8px 0; }
 tbody tr { transition: background .15s ease; }
 tbody tr:hover { background: #f8fbff; }
+.table-scroll {
+  max-height: 460px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f7f9fc;
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+.table-scroll th:first-child,
+.table-scroll th:last-child { border-radius: 0; }
+.table-scroll::-webkit-scrollbar { width: 9px; height: 9px; }
+.table-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
+.table-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+.table-scroll::-webkit-scrollbar-thumb:hover { background: #64748b; }
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .badge {
   display: inline-block;
