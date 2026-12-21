@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Demirtaş Saha Satış",
-    "slug": "demirtas-saha-satis",
+    "slug": "demirtas-yapi-market",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -12,6 +12,12 @@
         "backgroundColor": "#0f213d"
       }
     },
-    "plugins": []
+    "plugins": [],
+    "extra": {
+      "eas": {
+        "projectId": "3dc82c6d-c07c-4314-a607-d5e5c077fd53"
+      }
+    },
+    "owner": "esrakocs-team"
   }
 }
