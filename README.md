@@ -112,8 +112,20 @@ npx eas build -p android --profile preview   # Android APK üretimi
 - Otomatik Hesaplama & İş Kuralı Testleri: `php tests/run.php` (**8/8 test grubu başarılı**)
 - Expo Mobil Uygulama, çevrimdışı sipariş/eşitleme ve kurulabilir [Android APK](https://expo.dev/accounts/esrakocs-team/projects/demirtas-yapi-market/builds/8f0f0d14-3aba-4890-b233-1885615583df)
 - Canlı Excel aktarımı: **300 cari kartı** (312 kaynak satırı, 12 gerekçeli istisna) ve **498/498 ürün**. Tekrar çalıştırmada kayıt çoğalmasını önleyen `import_key` koruması vardır.
+- Satır bazlı canlı aktarım raporu: [veri_aktarim_raporu.csv](docs/teslim/veri_aktarim_raporu.csv)
 - Dört rol için giriş: patron, muhasebe, depo ve satışçı
 - PDF cari ekstre, UBL-TR 1.2 XML çıktısı, TCMB EUR kuru, kısmi sevk/fatura/tahsilat/çek süreçleri
 - Pazarlama Tanıtım Sitesi (`marketing-site/index.html` — SEO + JSON-LD + GA4 + Meta Pixel)
 - Pazarlama Klasörü (`docs/pazarlama/` — Rakip analizi, Google Ads 15.000 TL planı, Meta/LinkedIn, 30 günlük takvim + video senaryosu, 5 sosyal medya görseli + 1 LinkedIn Carousel, tek sayfalık broşür + davet e-postası, 3 aylık CAC hedefleri)
 - Süreç Dokümanları (`docs/MUSTERI_SORULARI.md`, `docs/36_SAAT_DURUM_RAPORU.md`, `docs/AI_BEYANI.md`)
+<<<<<<< HEAD
+=======
+
+### Kalan Teslim Materyalleri
+
+1. **5 dakikalık sistem demo ekran kaydı:** dört rol ve temel akışlar canlı sistemden gösterilmeli.
+2. **30–60 saniyelik ürün demo videosu:** pazarlama planındaki senaryoya göre gerçek ekran kaydı üretilmeli.
+3. **Pazarlama sitesinin ayrı canlı adresi:** `marketing-site/` hazır; ancak bağımsız yayın adresi henüz tanımlı değil.
+4. **Broşür ve sosyal medya görsellerinin nihai dosyaları:** kaynak HTML ve metinler hazır; sunum paketi için PDF/PNG çıktıları alınmalı.
+5. **Gerçek ölçüm kimlikleri (opsiyonel):** tanıtım sitesindeki örnek GA4 ve Meta Pixel kimlikleri, gerçek kampanya ölçümü yapılacaksa ilgili hesapların kimlikleriyle değiştirilmeli.
+>>>>>>> 898bbdb (docs: add live Excel import report)
