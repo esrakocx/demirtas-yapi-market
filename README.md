@@ -5,6 +5,7 @@ Yapı market ve hırdavat toptancıları için geliştirilmiş; **PHP 8 + MySQL/
 ## Canlı bağlantılar
 
 - **Canlı web uygulaması:** [demirtas-yapi-market-esrakocx.fly.dev](https://demirtas-yapi-market-esrakocx.fly.dev/)
+- **Canlı pazarlama sitesi:** [santiyeakis-esrakocx.fly.dev](https://santiyeakis-esrakocx.fly.dev/)
 - **GitHub deposu:** [esrakocx/demirtas-yapi-market](https://github.com/esrakocx/demirtas-yapi-market)
 - **Android APK (Expo preview):** [APK indirme ve QR kodu](https://expo.dev/accounts/esrakocs-team/projects/demirtas-yapi-market/builds/8f0f0d14-3aba-4890-b233-1885615583df)
 
@@ -115,9 +116,6 @@ npx eas build -p android --profile preview   # Android APK üretimi
 - Satır bazlı canlı aktarım raporu: [veri_aktarim_raporu.csv](docs/teslim/veri_aktarim_raporu.csv)
 - Dört rol için giriş: patron, muhasebe, depo ve satışçı
 - PDF cari ekstre, UBL-TR 1.2 XML çıktısı, TCMB EUR kuru, kısmi sevk/fatura/tahsilat/çek süreçleri
-- Pazarlama Tanıtım Sitesi (`marketing-site/index.html` — SEO + JSON-LD + GA4 + Meta Pixel)
+- Canlı pazarlama tanıtım sitesi: [santiyeakis-esrakocx.fly.dev](https://santiyeakis-esrakocx.fly.dev/) (SEO + JSON-LD + GA4 + Meta Pixel)
 - Pazarlama Klasörü (`docs/pazarlama/` — Rakip analizi, Google Ads 15.000 TL planı, Meta/LinkedIn, 30 günlük takvim + video senaryosu, 5 sosyal medya görseli + 1 LinkedIn Carousel, tek sayfalık broşür + davet e-postası, 3 aylık CAC hedefleri)
 - Süreç Dokümanları (`docs/MUSTERI_SORULARI.md`, `docs/36_SAAT_DURUM_RAPORU.md`, `docs/AI_BEYANI.md`)
-<<<<<<< HEAD
-=======
-
