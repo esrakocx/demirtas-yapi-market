@@ -30,6 +30,13 @@ return [
         'api_key' => getenv('LLM_API_KEY') ?: '',
         'model' => getenv('LLM_MODEL') ?: 'gemini-2.0-flash',
     ],
+    'demo_notify' => [
+        // Optional email notification when a demo request is submitted from the marketing site.
+        // Can also be set/changed from the Patron panel at /demo-talepleri.
+        'email' => getenv('DEMO_NOTIFY_EMAIL') ?: '',
+        'from_email' => getenv('MAIL_FROM') ?: 'bildirim@santiyeakis.com.tr',
+        'resend_api_key' => getenv('RESEND_API_KEY') ?: '',
+    ],
     'company' => [
         'title' => 'DEMİRTAŞ YAPI MARKET İNŞAAT MALZEMELERİ TİC. LTD. ŞTİ.',
         'vkn' => '1234567890',

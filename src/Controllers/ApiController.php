@@ -10,6 +10,7 @@ use App\Core\Rbac;
 use App\Core\Response;
 use App\Core\Security;
 use App\Services\CariService;
+use App\Services\DemoRequestService;
 use App\Services\OrderWorkflowService;
 use App\Services\StockService;
 use Throwable;
@@ -23,6 +24,7 @@ final class ApiController
         private CariService $cari,
         private StockService $stock,
         private OrderWorkflowService $orders,
+        private DemoRequestService $demoRequests,
         private array $config
     ) {
     }
@@ -41,6 +43,24 @@ final class ApiController
         try {
             if ($path === '/api/v1/health' && $method === 'GET') {
                 Response::json(['status' => 'ok', 'time' => date('c')]);
+            }
+
+            if ($path === '/api/v1/demo-requests' && $method === 'POST') {
+                $body = $this->readJsonBody();
+                if (empty($body) && !empty($_POST)) {
+                    $body = $_POST;
+                }
+                $ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? ($_SERVER['REMOTE_ADDR'] ?? null);
+                if (is_string($ip) && str_contains($ip, ',')) {
+                    $ip = trim(explode(',', $ip)[0]);
+                }
+                $origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? 'marketing-site');
+                $saved = $this->demoRequests->create($body, $ip, (string)$origin);
+                Response::json([
+                    'ok' => true,
+                    'id' => (int)$saved['id'],
+                    'message' => 'Talebiniz alındı! Uzman ekibimiz aynı gün içinde sizi arayacaktır.',
+                ], 201);
             }
 
             if ($path === '/api/v1/login' && $method === 'POST') {

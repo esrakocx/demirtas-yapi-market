@@ -12,6 +12,7 @@ use App\Core\Security;
 use App\Services\AiAssistantService;
 use App\Services\CariService;
 use App\Services\DashboardService;
+use App\Services\DemoRequestService;
 use App\Services\ExcelImportService;
 use App\Services\OrderWorkflowService;
 use App\Services\PdfGenerator;
@@ -34,6 +35,7 @@ final class WebController
         private TcmbService $tcmb,
         private UblTrGenerator $ubl,
         private AiAssistantService $ai,
+        private DemoRequestService $demoRequests,
         private array $config
     ) {
     }
@@ -88,6 +90,7 @@ final class WebController
                 $path === '/import' => $this->import($method, $user),
                 $path === '/import/csv' => $this->importCsv($user),
                 $path === '/assistant' => $this->assistant($method, $user),
+                $path === '/demo-talepleri' => $this->demoTalepleri($method, $user),
                 $path === '/audit' => $this->auditLogs($user),
                 default => $this->notFound($user),
             };
@@ -521,6 +524,38 @@ final class WebController
         Response::render('assistant', [
             'question' => $question,
             'result' => $result,
+            'flash' => $this->consumeFlash(),
+        ], $user);
+    }
+
+    private function demoTalepleri(string $method, array $user): void
+    {
+        Rbac::requirePermission($user, 'demo.view');
+        if ($method === 'POST') {
+            $this->verifyCsrfOrFail();
+            Rbac::requirePermission($user, 'demo.manage');
+            $action = $_POST['action'] ?? '';
+            if ($action === 'save_notify_email') {
+                $this->demoRequests->saveNotifyEmail((string)($_POST['notify_email'] ?? ''), $user);
+                $email = trim((string)($_POST['notify_email'] ?? ''));
+                $this->flash('success', $email !== ''
+                    ? "Bildirim e-posta adresi kaydedildi: {$email}"
+                    : 'E-posta bildirimi kapatıldı; talepler yalnızca bu tabloda saklanacak.');
+            } elseif ($action === 'update_status') {
+                $this->demoRequests->updateStatus((int)($_POST['id'] ?? 0), (string)($_POST['durum'] ?? 'yeni'), $user);
+                $this->flash('success', 'Talep durumu güncellendi.');
+            }
+            Response::redirect('/demo-talepleri');
+        }
+
+        $requests = $this->demoRequests->listAll();
+        $notifyEmail = $this->demoRequests->getNotifyEmail();
+        $resendConfigured = trim((string)($this->config['demo_notify']['resend_api_key'] ?? '')) !== '';
+
+        Response::render('demo_talepleri', [
+            'requests' => $requests,
+            'notifyEmail' => $notifyEmail,
+            'resendConfigured' => $resendConfigured,
             'flash' => $this->consumeFlash(),
         ], $user);
     }

@@ -264,9 +264,31 @@ CREATE TABLE IF NOT EXISTS import_runs (
     created_by INTEGER NULL
 );
 
+CREATE TABLE IF NOT EXISTS app_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value TEXT NULL,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS demo_talepleri (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    firma TEXT NOT NULL,
+    yetkili TEXT NOT NULL,
+    telefon TEXT NOT NULL,
+    eposta TEXT NOT NULL,
+    il TEXT NOT NULL,
+    durum TEXT NOT NULL DEFAULT 'yeni' CHECK(durum IN ('yeni', 'arandi', 'tamamlandi')),
+    kaynak TEXT NULL,
+    ip_address TEXT NULL,
+    email_sent INTEGER NOT NULL DEFAULT 0,
+    email_status TEXT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE INDEX IF NOT EXISTS idx_audit_entity ON audit_logs(entity_type, entity_id);
 CREATE INDEX IF NOT EXISTS idx_cari_vkn ON cariler(vkn_tckn);
 CREATE INDEX IF NOT EXISTS idx_ch_cari ON cari_hareketler(cari_id, islem_tarihi);
 CREATE INDEX IF NOT EXISTS idx_ch_vade ON cari_hareketler(vade_tarihi);
 CREATE INDEX IF NOT EXISTS idx_sh_urun_depo_tarih ON stok_hareketleri(urun_id, warehouse_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_cek_vade ON cekler(vade_tarihi, durum);
+CREATE INDEX IF NOT EXISTS idx_demo_durum ON demo_talepleri(durum, created_at);

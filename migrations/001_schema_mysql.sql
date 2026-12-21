@@ -293,4 +293,26 @@ CREATE TABLE IF NOT EXISTS import_runs (
     created_by INT UNSIGNED NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS app_settings (
+    setting_key VARCHAR(80) PRIMARY KEY,
+    setting_value TEXT NULL,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS demo_talepleri (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    firma VARCHAR(200) NOT NULL,
+    yetkili VARCHAR(150) NOT NULL,
+    telefon VARCHAR(50) NOT NULL,
+    eposta VARCHAR(150) NOT NULL,
+    il VARCHAR(80) NOT NULL,
+    durum ENUM('yeni', 'arandi', 'tamamlandi') NOT NULL DEFAULT 'yeni',
+    kaynak VARCHAR(120) NULL,
+    ip_address VARCHAR(45) NULL,
+    email_sent TINYINT(1) NOT NULL DEFAULT 0,
+    email_status VARCHAR(255) NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_demo_durum (durum, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;

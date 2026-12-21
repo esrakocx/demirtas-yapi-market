@@ -176,8 +176,9 @@
         <button type="submit" class="btn btn-amber" style="width:100%;">Demo Talebi Gönder</button>
       </form>
       <div id="demo-success" style="display:none;background:#dcfce7;color:#166534;padding:14px;border-radius:8px;margin-top:12px;font-weight:600;">
-        Talebiniz alındı! Uzman ekibimiz aynı gün içinde sizi arayacaktır. (GA4 &amp; Meta Pixel dönüşüm olayı tetiklendi.)
+        Talebiniz alındı! Uzman ekibimiz aynı gün içinde sizi arayacaktır.
       </div>
+      <div id="demo-error" style="display:none;background:#fee2e2;color:#991b1b;padding:14px;border-radius:8px;margin-top:12px;font-weight:600;"></div>
     </div>
   </div>
 </section>
@@ -189,23 +190,61 @@
 </footer>
 
 <script>
-  document.getElementById('demo-form').addEventListener('submit', function(e) {
+  const DEMO_API_URL = 'https://demirtas-yapi-market-esrakocx.fly.dev/api/v1/demo-requests';
+
+  document.getElementById('demo-form').addEventListener('submit', async function(e) {
     e.preventDefault();
-    if (typeof gtag === 'function') {
-      gtag('event', 'generate_lead', {
-        event_category: 'demo_form',
-        event_label: document.getElementById('il').value,
-        value: 1
+    const form = this;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const errorBox = document.getElementById('demo-error');
+    const successBox = document.getElementById('demo-success');
+
+    errorBox.style.display = 'none';
+    submitBtn.disabled = true;
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Gönderiliyor...';
+
+    const payload = {
+      firma: document.getElementById('firma').value.trim(),
+      yetkili: document.getElementById('yetkili').value.trim(),
+      telefon: document.getElementById('telefon').value.trim(),
+      eposta: document.getElementById('eposta').value.trim(),
+      il: document.getElementById('il').value
+    };
+
+    try {
+      const res = await fetch(DEMO_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Talebiniz gönderilirken bir hata oluştu. Lütfen tekrar deneyin.');
+      }
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', {
+          event_category: 'demo_form',
+          event_label: payload.il,
+          value: 1
+        });
+      }
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_name: 'SantiyeAkis Demo Request',
+          city: payload.il
+        });
+      }
+
+      form.style.display = 'none';
+      successBox.style.display = 'block';
+    } catch (err) {
+      errorBox.textContent = err.message || 'Bağlantı hatası oluştu. Lütfen tekrar deneyin.';
+      errorBox.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
     }
-    if (typeof fbq === 'function') {
-      fbq('track', 'Lead', {
-        content_name: 'SantiyeAkis Demo Request',
-        city: document.getElementById('il').value
-      });
-    }
-    this.style.display = 'none';
-    document.getElementById('demo-success').style.display = 'block';
   });
 </script>
 </body>

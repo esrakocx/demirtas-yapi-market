@@ -19,6 +19,7 @@ final class Rbac
             'tahsilat.view', 'tahsilat.create',
             'import.run',
             'assistant.query',
+            'demo.view', 'demo.manage',
             'audit.view',
         ],
         'muhasebe' => [

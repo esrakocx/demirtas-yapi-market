@@ -47,6 +47,9 @@ $csrf = Security::csrfToken();
     <?php if (Rbac::can($role, 'assistant.query')): ?>
       <a class="nav-link <?= str_starts_with($uri, '/assistant') ? 'active' : '' ?>" href="/assistant"><span class="nav-icon">✦</span>Yapay Zekâ Asistanı</a>
     <?php endif; ?>
+    <?php if (Rbac::can($role, 'demo.view')): ?>
+      <a class="nav-link <?= str_starts_with($uri, '/demo-talepleri') ? 'active' : '' ?>" href="/demo-talepleri"><span class="nav-icon">✉</span>Demo Talepleri</a>
+    <?php endif; ?>
     <?php if (Rbac::can($role, 'audit.view')): ?>
       <a class="nav-link <?= str_starts_with($uri, '/audit') ? 'active' : '' ?>" href="/audit"><span class="nav-icon">◷</span>İşlem Kayıtları</a>
     <?php endif; ?>

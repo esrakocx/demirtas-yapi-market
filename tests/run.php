@@ -14,6 +14,7 @@ use App\Domain\UnitConverter;
 use App\Services\AiAssistantService;
 use App\Services\CariService;
 use App\Services\DashboardService;
+use App\Services\DemoRequestService;
 use App\Services\ExcelImportService;
 use App\Services\OrderWorkflowService;
 use App\Services\PdfGenerator;
@@ -394,6 +395,46 @@ test('UBL-TR 1.2 XML, PDF Ekstre ve Salt-Okunur Yapay Zekâ SQL Koruması', func
     assertTrue(Rbac::can('patron', 'assistant.query') === true, 'Patron asistana erişebilmeli');
     assertTrue(Rbac::can('satisci', 'assistant.query') === false, 'Satışçı asistana erişememeli');
     assertTrue(Rbac::can('depo', 'fatura.create') === false, 'Depo fatura kesememeli');
+});
+
+test('Demo talepleri: kayıt, e-posta doğrulama, opsiyonel bildirim ayarı ve durum güncelleme', function (): void {
+    $db = createMemoryDb();
+    $audit = new AuditLogger($db);
+    $config = require __DIR__ . '/../config/config.php';
+    $svc = new DemoRequestService($db, $audit, $config);
+    $patron = $db->fetchOne("SELECT * FROM users WHERE username = 'patron'");
+
+    // Invalid email must fail
+    assertThrows(fn() => $svc->create([
+        'firma' => 'Test Yapı',
+        'yetkili' => 'Ali',
+        'telefon' => '05321112233',
+        'eposta' => 'gecersiz-eposta',
+        'il' => 'Sivas',
+    ]), 'Geçersiz e-posta reddedilmeli');
+
+    // Save without notify email (email optional)
+    $saved = $svc->create([
+        'firma' => 'Anadolu Yapı Market',
+        'yetkili' => 'Ayşe Yılmaz',
+        'telefon' => '0532 555 44 33',
+        'eposta' => 'ayse@anadoluyapi.com',
+        'il' => 'Sivas',
+    ], '127.0.0.1', 'https://santiyeakis-esrakocx.fly.dev');
+
+    assertTrue((int)$saved['id'] > 0, 'Demo talebi DB tablosuna kaydedilmeli');
+    assertTrue((int)$saved['email_sent'] === 0, 'Bildirim e-postası boşken e-posta gönderilmemeli');
+    assertTrue($saved['durum'] === 'yeni', 'Başlangıç durumu yeni olmalı');
+
+    $svc->updateStatus((int)$saved['id'], 'arandi', $patron);
+    $list = $svc->listAll();
+    assertTrue(count($list) === 1 && $list[0]['durum'] === 'arandi', 'Durum arandi olarak güncellenmeli');
+
+    $svc->saveNotifyEmail('satis@demirtasyapi.com', $patron);
+    assertTrue($svc->getNotifyEmail() === 'satis@demirtasyapi.com', 'Bildirim e-postası kaydedilmeli');
+
+    assertTrue(Rbac::can('patron', 'demo.view') === true, 'Patron demo taleplerini görebilmeli');
+    assertTrue(Rbac::can('satisci', 'demo.view') === false, 'Satışçı demo taleplerini görememeli');
 });
 
 echo "\nToplam: {$passed} başarılı, {$failed} başarısız.\n";
