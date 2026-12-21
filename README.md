@@ -2,6 +2,12 @@
 
 Yapı market ve hırdavat toptancıları için geliştirilmiş; **PHP 8 + MySQL/SQLite** tabanlı web ön muhasebe/stok/fatura sistemi, **Expo (React Native)** offline-first saha satış mobil uygulaması ve **ŞantiyeAkış** B2B pazarlama lansman paketi.
 
+## Canlı bağlantılar
+
+- **Canlı web uygulaması:** [demirtas-yapi-market-esrakocx.fly.dev](https://demirtas-yapi-market-esrakocx.fly.dev/)
+- **GitHub deposu:** [esrakocx/demirtas-yapi-market](https://github.com/esrakocx/demirtas-yapi-market)
+- **Android APK (Expo preview):** [APK indirme ve QR kodu](https://expo.dev/accounts/esrakocs-team/projects/demirtas-yapi-market/builds/8f0f0d14-3aba-4890-b233-1885615583df)
+
 ---
 
 ## 1. Hızlı Kurulum ve Çalıştırma
@@ -40,7 +46,7 @@ fly secrets set APP_SECRET="guclu-ve-rastgele-bir-anahtar"
 fly deploy
 ```
 
-İlk açılışta uygulama SQLite şemasını ve deneme kullanıcılarını otomatik oluşturur. Ardından `/import` sayfasından Excel dosyasını aktarın. Fly, `https://demirtas-yapi-market.fly.dev` benzeri HTTPS adresini otomatik sağlar.
+İlk açılışta uygulama SQLite şemasını ve deneme kullanıcılarını otomatik oluşturur. Ardından `/import` sayfasından Excel dosyasını aktarın. Bu teslimde kullanılan canlı adres: [demirtas-yapi-market-esrakocx.fly.dev](https://demirtas-yapi-market-esrakocx.fly.dev/).
 
 ### Deneme Kullanıcıları (Her Rol İçin)
 | Rol | Kullanıcı Adı | Parola | Yetki Özeti |
@@ -85,28 +91,38 @@ fly deploy
 
 ## 4. Mobil Uygulama (Expo / React Native) & Android APK
 
+`Android APK` hazırdır: [Expo build sayfası](https://expo.dev/accounts/esrakocs-team/projects/demirtas-yapi-market/builds/8f0f0d14-3aba-4890-b233-1885615583df). Android cihazda bağlantıyı açın veya QR kodu taratın.
+
 ```bash
 cd mobile
 npm install
 npx expo start          # Geliştirme / Expo Go testi
 npx eas build -p android --profile preview   # Android APK üretimi
 ```
-- `mobile/App.js`: Offline müşteri & ürün kataloğu önbelleği (`AsyncStorage`), şantiyede internet yokken sipariş kuyruğuna kayıt, `client_uuid` ile idempotent sunucu senkronizasyonu (`POST /api/v1/orders/sync-batch`).
+- `mobile/App.js`: Offline müşteri & ürün kataloğu önbelleği (`AsyncStorage`), şantiyede internet yokken sipariş kuyruğuna kayıt, `client_uuid` ile idempotent sunucu senkronizasyonu (`POST /api/v1/orders/sync-batch`). Varsayılan API adresi canlı Fly uygulamasıdır.
 
 ---
 
-## 5. Teslim Paketi & Eksik/Kalan Maddeler (Şeffaf Rapor)
+## 5. Teslim Doğrulaması
 
 ### Hazır Teslim Edilenler
+- Canlı HTTPS web uygulaması: [demirtas-yapi-market-esrakocx.fly.dev](https://demirtas-yapi-market-esrakocx.fly.dev/)
+- GitHub deposu ve commit geçmişi: [esrakocx/demirtas-yapi-market](https://github.com/esrakocx/demirtas-yapi-market)
 - Web Uygulaması (`src/`, `views/`, `public/`) ve REST API (`/api/v1/*`)
 - Otomatik Hesaplama & İş Kuralı Testleri: `php tests/run.php` (**8/8 test grubu başarılı**)
-- Expo Mobil Uygulama kaynak kodu & APK build ayarları (`mobile/`)
+- Expo Mobil Uygulama, çevrimdışı sipariş/eşitleme ve kurulabilir [Android APK](https://expo.dev/accounts/esrakocs-team/projects/demirtas-yapi-market/builds/8f0f0d14-3aba-4890-b233-1885615583df)
+- Canlı Excel aktarımı: **300 cari kartı** (312 kaynak satırı, 12 gerekçeli istisna) ve **498/498 ürün**. Tekrar çalıştırmada kayıt çoğalmasını önleyen `import_key` koruması vardır.
+- Dört rol için giriş: patron, muhasebe, depo ve satışçı
+- PDF cari ekstre, UBL-TR 1.2 XML çıktısı, TCMB EUR kuru, kısmi sevk/fatura/tahsilat/çek süreçleri
 - Pazarlama Tanıtım Sitesi (`marketing-site/index.html` — SEO + JSON-LD + GA4 + Meta Pixel)
 - Pazarlama Klasörü (`docs/pazarlama/` — Rakip analizi, Google Ads 15.000 TL planı, Meta/LinkedIn, 30 günlük takvim + video senaryosu, 5 sosyal medya görseli + 1 LinkedIn Carousel, tek sayfalık broşür + davet e-postası, 3 aylık CAC hedefleri)
 - Süreç Dokümanları (`docs/MUSTERI_SORULARI.md`, `docs/36_SAAT_DURUM_RAPORU.md`, `docs/AI_BEYANI.md`)
 
-### Aday Tarafından Tamamlanacak Harici Adımlar
-1. **Canlı Hosting & HTTPS:** `docker-compose.yml` ile VPS'e deploy edip canlı HTTPS URL'in alınması (`Caddyfile` içine domain yazılması).
-2. **Android `.apk` Derleme:** `mobile/` klasöründe `eas build -p android --profile preview` çalıştırılıp oluşan `.apk` linkinin eklenmesi (yerel ortamda `eas` CLI / Android SDK kurulu değildir).
-3. **Ekran Kayıtları:** 5 dakikalık sistem demosu ve 30–60 saniyelik pazarlama ürün videosunun canlı sistem üzerinden kaydedilmesi.
-4. **Gerçek Excel Dosyasının Yüklenmesi:** `demirtas_eski_kayitlar.xlsx` dosyasının `/import` ekranından veya `php scripts/import_excel.php` ile canlı veritabanına aktarılması.
+### Kalan Teslim Materyalleri
+
+1. **5 dakikalık sistem demo ekran kaydı:** dört rol ve temel akışlar canlı sistemden gösterilmeli.
+2. **30–60 saniyelik ürün demo videosu:** pazarlama planındaki senaryoya göre gerçek ekran kaydı üretilmeli.
+3. **Pazarlama sitesinin ayrı canlı adresi:** `marketing-site/` hazır; ancak bağımsız yayın adresi henüz tanımlı değil.
+4. **Aktarım raporunun dışa aktarımı:** canlı `/import/csv` ekranından indirilecek CSV, teslim e-postasına veya Drive klasörüne eklenmeli.
+5. **Broşür ve sosyal medya görsellerinin nihai dosyaları:** kaynak HTML ve metinler hazır; sunum paketi için PDF/PNG çıktıları alınmalı.
+6. **Gerçek ölçüm kimlikleri (opsiyonel):** tanıtım sitesindeki örnek GA4 ve Meta Pixel kimlikleri, gerçek kampanya ölçümü yapılacaksa ilgili hesapların kimlikleriyle değiştirilmeli.
