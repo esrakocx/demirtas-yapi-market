@@ -22,13 +22,6 @@ $csrf = Security::csrfToken();
     </div>
     <button type="submit" class="btn btn-amber">Kaydet</button>
   </form>
-  <p style="font-size:12px;color:#64748b;margin-bottom:0;margin-top:10px;">
-    <?php if ($resendConfigured): ?>
-      <span class="badge badge-green">Resend API Aktif</span> Bildirimler SMTP gerekmeden doğrudan gönderilir.
-    <?php else: ?>
-      <span class="badge badge-amber">Sunucu mail() Yedeği</span> Bulut sunucularda (Fly.io vb.) güvenilir e-posta teslimatı için <code>RESEND_API_KEY</code> ortam değişkeni önerilir. E-posta gönderilemese bile tüm talepler tabloda eksiksiz saklanır.
-    <?php endif; ?>
-  </p>
 </div>
 
 <div class="card">
