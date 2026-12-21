@@ -114,6 +114,7 @@ $role = $currentUser['role'];
 
 <div class="card">
   <h3 style="margin-top:0;">Son 25 Stok Hareketi</h3>
+  <div class="table-scroll">
   <table>
     <thead><tr><th>Tarih</th><th>Depo</th><th>Ürün</th><th>Tür</th><th class="num">Miktar Değişimi</th><th>Açıklama</th></tr></thead>
     <tbody>
@@ -129,4 +130,5 @@ $role = $currentUser['role'];
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 </div>

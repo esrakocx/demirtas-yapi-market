@@ -53,6 +53,7 @@ $csrf = Security::csrfToken();
       <a href="/import?status=aktarildi" class="btn btn-sm <?= $statusFilter === 'aktarildi' ? 'btn-amber' : 'btn-outline' ?>">Temiz</a>
     </div>
   </div>
+  <div class="table-scroll">
   <table>
     <thead><tr><th>Sayfa</th><th>Satır</th><th>Kod</th><th>Ünvan / Ürün</th><th>Durum</th><th>Gerekçe / Yapılan İşlem</th></tr></thead>
     <tbody>
@@ -73,5 +74,6 @@ $csrf = Security::csrfToken();
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 </div>
 <?php endif; ?>

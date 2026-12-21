@@ -37,6 +37,7 @@ $csrf = Security::csrfToken();
 <?php if (!empty($dash['pending_approvals'])): ?>
 <div class="card" style="border-left:4px solid #dc2626;">
   <h3 style="margin-top:0;color:#dc2626;">Risk Limiti Aşımı — Patron Onayı Bekleyen Siparişler</h3>
+  <div class="table-scroll">
   <table>
     <thead><tr><th>Sipariş No</th><th>Müşteri</th><th>Tarih</th><th class="num">Tutar</th><th>Uyarı</th><th>İşlem</th></tr></thead>
     <tbody>
@@ -58,6 +59,7 @@ $csrf = Security::csrfToken();
     <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 </div>
 <?php endif; ?>
 
@@ -65,6 +67,7 @@ $csrf = Security::csrfToken();
   <div class="card">
     <h3 style="margin-top:0;">Önümüzdeki 30 Günün Nakit Akışı Tahmini</h3>
     <p style="color:#64748b;font-size:12px;">Portföy çek vadeleri (<?= format_money((float)$dash['cash_flow_30']['total_cheque_inflow']) ?>) + açık fatura vadeleri (<?= format_money((float)$dash['cash_flow_30']['total_invoice_inflow']) ?>)</p>
+    <div class="table-scroll">
     <table>
       <thead><tr><th>Dönem</th><th class="num">Çek Vadeleri</th><th class="num">Açık Faturalar</th><th class="num">Toplam Giriş</th></tr></thead>
       <tbody>
@@ -78,10 +81,12 @@ $csrf = Security::csrfToken();
         <?php endforeach; ?>
       </tbody>
     </table>
+    </div>
   </div>
 
   <div class="card">
     <h3 style="margin-top:0;">Alacak Yaşlandırma Özeti</h3>
+    <div class="table-scroll">
     <table>
       <thead><tr><th>Vade Dilimi</th><th class="num">Tutar (TRY)</th></tr></thead>
       <tbody>
@@ -93,6 +98,7 @@ $csrf = Security::csrfToken();
         <tr><td><strong>Toplam Açık Alacak</strong></td><td class="num"><strong><?= format_money((float)$dash['aging_totals']['toplam_acik_alacak']) ?></strong></td></tr>
       </tbody>
     </table>
+    </div>
   </div>
 </div>
 
@@ -102,6 +108,7 @@ $csrf = Security::csrfToken();
     <?php if (empty($dash['product_profitability'])): ?>
       <p style="color:#64748b;">Henüz faturalanmış satış yok.</p>
     <?php else: ?>
+    <div class="table-scroll">
     <table>
       <thead><tr><th>Ürün</th><th class="num">Miktar</th><th class="num">Net Ciro</th><th class="num">Maliyet</th><th class="num">Kâr (%)</th></tr></thead>
       <tbody>
@@ -116,6 +123,7 @@ $csrf = Security::csrfToken();
       <?php endforeach; ?>
       </tbody>
     </table>
+    </div>
     <?php endif; ?>
   </div>
 
@@ -123,6 +131,7 @@ $csrf = Security::csrfToken();
     <h3 style="margin-top:0;">Katalog Zarar Uyarıları & Kritik Stok (<?= (int)$dash['critical_stock_count'] ?>)</h3>
     <?php if (!empty($dash['below_cost_catalog'])): ?>
       <p style="color:#dc2626;font-weight:600;font-size:12px;">Alış fiyatının altında satış fiyatı girilmiş ürünler:</p>
+      <div class="table-scroll">
       <table>
         <thead><tr><th>Kod</th><th>Ürün</th><th class="num">Alış</th><th class="num">Satış</th></tr></thead>
         <tbody>
@@ -136,6 +145,7 @@ $csrf = Security::csrfToken();
         <?php endforeach; ?>
         </tbody>
       </table>
+      </div>
     <?php endif; ?>
     <p style="margin-top:12px;"><a href="/stok?kritik=1" class="btn btn-sm btn-outline">Kritik Stokları Gör (<?= (int)$dash['critical_stock_count'] ?>)</a></p>
   </div>

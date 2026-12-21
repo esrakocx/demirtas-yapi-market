@@ -2,6 +2,7 @@
   <h2>İşlem Kayıtları (Audit Log)</h2>
 </div>
 <div class="card">
+  <div class="table-scroll">
   <table>
     <thead><tr><th>Zaman</th><th>Kullanıcı (Rol)</th><th>İşlem</th><th>Tablo / Kayıt</th><th>Detay</th><th>IP</th></tr></thead>
     <tbody>
@@ -17,4 +18,5 @@
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 </div>

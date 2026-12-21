@@ -50,6 +50,7 @@ $role = $currentUser['role'];
 <div class="grid grid-2">
   <div class="card">
     <h3 style="margin-top:0;">Çek Portföyü & Vade Takibi</h3>
+    <div class="table-scroll">
     <table>
       <thead><tr><th>Çek No</th><th>Cari</th><th>Banka</th><th>Vade</th><th class="num">Tutar</th><th>Durum</th></tr></thead>
       <tbody>
@@ -81,10 +82,12 @@ $role = $currentUser['role'];
         <?php endforeach; ?>
       </tbody>
     </table>
+    </div>
   </div>
 
   <div class="card">
     <h3 style="margin-top:0;">Son Tahsilat / Ödeme Hareketleri</h3>
+    <div class="table-scroll">
     <table>
       <thead><tr><th>Makbuz</th><th>Tarih</th><th>Cari</th><th>Yöntem</th><th class="num">Tutar (TRY)</th></tr></thead>
       <tbody>
@@ -99,5 +102,6 @@ $role = $currentUser['role'];
         <?php endforeach; ?>
       </tbody>
     </table>
+    </div>
   </div>
 </div>

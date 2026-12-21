@@ -36,6 +36,7 @@ $role = $currentUser['role'];
   <form method="post" action="/siparisler/<?= (int)$order['id'] ?>">
     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
     <input type="hidden" name="action" value="dispatch">
+    <div class="table-scroll">
     <table>
       <thead>
         <tr><th>Stok Kodu</th><th>Ürün</th><th>Giriş</th><th class="num">Sipariş (Baz)</th><th class="num">Sevk Edilen</th><th class="num">Kalan</th><th class="num">KDV</th><th class="num">Satır Toplam</th><?php if ($canDispatch): ?><th>Bu Sevk Miktarı</th><?php endif; ?></tr>
@@ -66,6 +67,7 @@ $role = $currentUser['role'];
         <?php endforeach; ?>
       </tbody>
     </table>
+    </div>
     <?php if ($canDispatch): ?>
       <div class="form-row" style="margin-top:12px;">
         <div class="form-group"><label>Sevk Tarihi</label><input type="date" name="sevk_tarihi" value="<?= date('Y-m-d') ?>"></div>
@@ -81,6 +83,7 @@ $role = $currentUser['role'];
   <?php if (empty($dispatches)): ?>
     <p style="color:#64748b;">Henüz irsaliye kesilmedi.</p>
   <?php else: ?>
+  <div class="table-scroll">
   <table>
     <thead><tr><th>İrsaliye No</th><th>Sevk Tarihi</th><th>Durum</th><th>İşlem</th></tr></thead>
     <tbody>
@@ -103,5 +106,6 @@ $role = $currentUser['role'];
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
   <?php endif; ?>
 </div>

@@ -27,6 +27,7 @@ $role = $currentUser['role'];
 <?php if ($tab === 'yaslandirma' && $aging !== null): ?>
 <div class="card">
   <h3 style="margin-top:0;">Açık Alacaklar Yaşlandırma Raporu (0-30, 31-60, 61-90, 90+ Gün)</h3>
+  <div class="table-scroll">
   <table>
     <thead>
       <tr><th>Kod</th><th>Ünvan</th><th class="num">Vadesi Gelmemiş</th><th class="num">0-30 Gün</th><th class="num">31-60 Gün</th><th class="num">61-90 Gün</th><th class="num">90+ Gün</th><th class="num">Toplam Açık</th></tr>
@@ -46,6 +47,7 @@ $role = $currentUser['role'];
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 </div>
 <?php else: ?>
 
@@ -89,6 +91,7 @@ $role = $currentUser['role'];
 <?php endif; ?>
 
 <div class="card">
+  <div class="table-scroll">
   <table>
     <thead>
       <tr><th>Kod</th><th>Ünvan</th><th>Tipi</th><th>Döviz</th><th>Durum</th><th class="num">Risk Limiti</th><th class="num">Bakiye (TRY)</th><th>İşlem</th></tr>
@@ -112,5 +115,6 @@ $role = $currentUser['role'];
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 </div>
 <?php endif; ?>

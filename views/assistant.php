@@ -43,6 +43,7 @@ $csrf = Security::csrfToken();
     <pre style="background:#0f213d;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:12px;"><?= e($result['sql']) ?></pre>
   </details>
   <?php if (!empty($result['rows'])): ?>
+  <div class="table-scroll">
   <table>
     <thead>
       <tr>
@@ -61,6 +62,7 @@ $csrf = Security::csrfToken();
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
   <?php endif; ?>
 </div>
 <?php endif; ?>

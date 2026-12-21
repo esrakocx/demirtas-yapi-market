@@ -29,6 +29,7 @@ $csrf = Security::csrfToken();
   <?php if (empty($requests)): ?>
     <p style="color:#64748b;">Henüz demo talebi gelmedi. <a href="https://santiyeakis-esrakocx.fly.dev/#demo" target="_blank" rel="noopener">Tanıtım sitesindeki formu</a> doldurarak test edebilirsiniz.</p>
   <?php else: ?>
+  <div class="table-scroll">
   <table>
     <thead>
       <tr>
@@ -74,5 +75,6 @@ $csrf = Security::csrfToken();
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
   <?php endif; ?>
 </div>

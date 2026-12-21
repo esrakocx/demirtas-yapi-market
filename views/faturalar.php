@@ -50,6 +50,7 @@ $role = $currentUser['role'];
 <?php endif; ?>
 
 <div class="card">
+  <div class="table-scroll">
   <table>
     <thead>
       <tr><th>Fatura No</th><th>Tarih</th><th>Vade</th><th>Müşteri</th><th class="num">Matrah</th><th class="num">İskonto</th><th class="num">KDV</th><th class="num">Genel Toplam</th><th>e-Fatura</th></tr>
@@ -74,4 +75,5 @@ $role = $currentUser['role'];
       <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 </div>
