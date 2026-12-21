@@ -121,11 +121,3 @@ npx eas build -p android --profile preview   # Android APK üretimi
 <<<<<<< HEAD
 =======
 
-### Kalan Teslim Materyalleri
-
-1. **5 dakikalık sistem demo ekran kaydı:** dört rol ve temel akışlar canlı sistemden gösterilmeli.
-2. **30–60 saniyelik ürün demo videosu:** pazarlama planındaki senaryoya göre gerçek ekran kaydı üretilmeli.
-3. **Pazarlama sitesinin ayrı canlı adresi:** `marketing-site/` hazır; ancak bağımsız yayın adresi henüz tanımlı değil.
-4. **Broşür ve sosyal medya görsellerinin nihai dosyaları:** kaynak HTML ve metinler hazır; sunum paketi için PDF/PNG çıktıları alınmalı.
-5. **Gerçek ölçüm kimlikleri (opsiyonel):** tanıtım sitesindeki örnek GA4 ve Meta Pixel kimlikleri, gerçek kampanya ölçümü yapılacaksa ilgili hesapların kimlikleriyle değiştirilmeli.
->>>>>>> 898bbdb (docs: add live Excel import report)
